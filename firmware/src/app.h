@@ -18,6 +18,7 @@ typedef unsigned int u16;
 #define XDATA __xdata
 #define BIT   __bit
 #define CODE_PTR(p) ((const __code u8 *)(p))
+#define TBL_AT(a) __at (a)
 #else
 #include <C8051F300.H>
 typedef unsigned char u8;
@@ -28,6 +29,7 @@ typedef unsigned int u16;
 #define XDATA xdata
 #define BIT   bit
 #define CODE_PTR(p) ((code u8 *)(p))
+#define TBL_AT(a)
 #endif
 
 /* 49-byte configuration record, kept in flash page 0x1800 when not running. */
@@ -115,19 +117,19 @@ void update_config(void);                /* 0x0589 */
 void ext_entry(void);                    /* 0x0203 -> external 0x1A00 (not in image) */
 
 /* tables.c */
-extern CODE u8 tbl_dad[13];   /* 0x0DAD */
-extern CODE u8 tbl_db5[13];   /* 0x0DB5 */
-extern CODE u8 tbl_dc2[14];   /* 0x0DC2 */
-extern CODE u8 tbl_dd0[18];   /* 0x0DD0 */
-extern CODE u8 tbl_de2[16];   /* 0x0DE2 */
-extern CODE u8 tbl_df2[6];    /* 0x0DF2 */
-extern CODE u8 tbl_df8[7];    /* 0x0DF8 */
-extern CODE u8 tbl_dff[18];   /* 0x0DFF */
-extern CODE u8 tbl_e11[18];   /* 0x0E11 */
-extern CODE u8 tbl_e23[17];   /* 0x0E23 */
-extern CODE u8 tbl_e28[90];   /* 0x0E28: nine 10-byte records */
-extern CODE u8 tbl_e82[40];   /* 0x0E82: greeting + APDU */
-extern CODE u8 tbl_eaa[28];   /* 0x0EAA */
-extern CODE u8 tbl_ec6[14];   /* 0x0EC6 */
+extern TBL_AT(0x1740) CODE u8 tbl_dad[13];   /* 0x0DAD */
+extern TBL_AT(0x174D) CODE u8 tbl_db5[13];   /* 0x0DB5 */
+extern TBL_AT(0x175A) CODE u8 tbl_dc2[14];   /* 0x0DC2 */
+extern TBL_AT(0x1768) CODE u8 tbl_dd0[18];   /* 0x0DD0 */
+extern TBL_AT(0x177A) CODE u8 tbl_de2[16];   /* 0x0DE2 */
+extern TBL_AT(0x178A) CODE u8 tbl_df2[6];    /* 0x0DF2 */
+extern TBL_AT(0x1790) CODE u8 tbl_df8[7];    /* 0x0DF8 */
+extern TBL_AT(0x1797) CODE u8 tbl_dff[18];   /* 0x0DFF */
+extern TBL_AT(0x17A9) CODE u8 tbl_e11[18];   /* 0x0E11 */
+extern TBL_AT(0x17BB) CODE u8 tbl_e23[17];   /* 0x0E23 */
+extern TBL_AT(0x1C00) CODE u8 tbl_e28[90];   /* 0x0E28: nine 10-byte records */
+extern TBL_AT(0x1C5A) CODE u8 tbl_e82[40];   /* 0x0E82: greeting + APDU */
+extern TBL_AT(0x1C82) CODE u8 tbl_eaa[28];   /* 0x0EAA */
+extern TBL_AT(0x17CC) CODE u8 tbl_ec6[14];   /* 0x0EC6 */
 
 #endif /* APP_H */

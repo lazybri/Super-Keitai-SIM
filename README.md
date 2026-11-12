@@ -24,7 +24,7 @@ FOMA / SIM 卡相关固件的逆向分析与重建（私有仓库）。
 - 0x0000–0x01FF（向量表/硬件初始化）与 0x1700–0x1FFF（配置页、0x1A00 例程）不在文件中。
 - 设备通过 P0.0/P0.1 的软件 UART 在 SIM 卡和主机之间转发 ISO-7816 APDU，支持配置读写（Flash 0x1800 页）。
 
-详细分析见 [docs/reversing/analysis.md](docs/reversing/analysis.md)，完整反汇编见 [docs/reversing/disassembly.asm](docs/reversing/disassembly.asm)。
+详细分析见 [docs/reversing/analysis.md](docs/reversing/analysis.md)，完整反汇编见 [docs/reversing/disassembly.asm](docs/reversing/disassembly.asm)，与原固件的对比见 [docs/reversing/comparison.md](docs/reversing/comparison.md)。
 
 ## 构建
 
@@ -36,6 +36,15 @@ make
 ```
 
 产物：`firmware/build/firmware.ihx`（约 5.9 KB，小于 8 KB Flash）。
+
+按原始 0x0200 布局构建（应用入口在 0x0200，保留 0x0000 向量区、0x1800 配置页和 0x1A00 区域）：
+
+```bash
+cd firmware
+make app0200
+```
+
+产物：`build/app0200.hex`、`build/app0200_8k.bin`。代码位于 0x0200–0x1738，常量表在 0x1740 与 0x1C00；超出原厂 0x1500 应用窗口，需要整片 Flash 编程。
 
 ### Keil C51
 
@@ -50,4 +59,5 @@ make
 - 未包含的 0x0000–0x01FF 初始化代码决定 TMOD/CKCON/SCON0/XBR0/P0MDOUT 等寄存器值；`firmware/src/board.c` 只提供最小可用设置。
 - 0x1A00 外部例程缺失，`cmd43` 的 0x33 分支重建为空桩 `ext_entry()`。
 - 0x1800 配置页的 49 字节默认值不在镜像中；重建固件运行时读到 0xFF（未配置）。
+- 0x0200 版与原固件**不是逐字节一致**：数据表 14/14 一致，但代码为 SDCC 重建（相似度 7.2%），详见对比文档。
 - 重建代码未经硬件运行验证。
