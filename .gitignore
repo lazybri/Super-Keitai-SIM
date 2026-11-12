@@ -17,3 +17,23 @@ venv/
 # Logs and temp output
 *.log
 *.tmp
+
+# Build output
+firmware/build/
+firmware/keil/build/
+firmware/keil/*.m51
+firmware/keil/*.M51
+firmware/keil/build.log
+*.obj
+*.OBJ
+*.rel
+*.ihx
+*.hex
+*.M51
+*.m51
+*.LST
+*.lst
+*.sym
+*.map
+*.uvoptx
+*.uvgui.*
