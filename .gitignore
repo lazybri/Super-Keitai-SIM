@@ -37,3 +37,11 @@ firmware/keil/build.log
 *.map
 *.uvoptx
 *.uvgui.*
+
+# STC8G build output
+stc8g/build/
+stc8g/keil/build/
+stc8g/cpp/build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
