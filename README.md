@@ -12,6 +12,7 @@ FOMA / SIM 卡相关固件的逆向分析与重建（私有仓库）。
 | `firmware/inc/` | 厂商头文件 `C8051F300.H` |
 | `firmware/keil/` | Keil µVision 工程 `FOMACracker.uvproj`、`STARTUP.A51` |
 | `firmware/sdcc/` | SDCC 用寄存器定义 |
+| `docs/business-logic.md` | 业务逻辑分析（设备定位、协议、命令流程、配置记录） |
 | `docs/reversing/` | 带注释的完整反汇编与逆向分析报告 |
 | `tools/mcs51_disasm.py` | 递归 8051 反汇编器（带 SFR/位名标注） |
 
@@ -24,7 +25,7 @@ FOMA / SIM 卡相关固件的逆向分析与重建（私有仓库）。
 - 0x0000–0x01FF（向量表/硬件初始化）与 0x1700–0x1FFF（配置页、0x1A00 例程）不在文件中。
 - 设备通过 P0.0/P0.1 的软件 UART 在 SIM 卡和主机之间转发 ISO-7816 APDU，支持配置读写（Flash 0x1800 页）。
 
-详细分析见 [docs/reversing/analysis.md](docs/reversing/analysis.md)，完整反汇编见 [docs/reversing/disassembly.asm](docs/reversing/disassembly.asm)，与原固件的对比见 [docs/reversing/comparison.md](docs/reversing/comparison.md)。
+业务逻辑见 [docs/business-logic.md](docs/business-logic.md)，详细分析见 [docs/reversing/analysis.md](docs/reversing/analysis.md)，完整反汇编见 [docs/reversing/disassembly.asm](docs/reversing/disassembly.asm)，与原固件的对比见 [docs/reversing/comparison.md](docs/reversing/comparison.md)。
 
 ## 构建
 
