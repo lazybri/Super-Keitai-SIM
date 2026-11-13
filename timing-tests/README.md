@@ -62,6 +62,39 @@ Keil 工程在 `stc8g/keil/SKS_timing_*.uvproj`。
 
 此时只验证 ETU 定时器/重装路径；要验证“测手机时钟”的路径，必须接 3.57 MHz。
 
+## 2.1 从 au Dual-SIM Test Board 引真实手机时钟
+
+`au_Dual-SIM_Test-Board_V0.6` 的网表显示，**CLK 是一个共享网络**：
+
+- C8051F300 U1 **pin 4 = P0.2/XTAL1**，在 SKS 初始化里通过
+  `XBR0=0x03`（跳过 P0.0/P0.1）+ `XBR2=0x42`（XBARE + T0E）把 **T0 路由到 P0.2**；
+- 手机侧连接器 `a762…`：pin 4 = CLK，pin 3 = I/O_Phone，pin 5 = RST_Phone，pin 6 = VCC；
+- au 卡座 `7a98…`：pin 3 = CLK；
+- GSM 卡座 `50c8…`：pin 3 = CLK；
+- **5-pin C2 下载头 `e62af…`：pin 3 = CLK**，pin 4 = C2D，pin 5 = C2CK，pin 1 = VCC，pin 2 = GND。
+
+因此可以直接引出：
+
+- **最方便**：5-pin C2 头的 **pin 3（CLK）**；
+- 或手机侧连接器 pin 4；
+- 或任一 SIM 卡座 pin 3；
+- 或用示波器探 C8051 U1 pin 4（P0.2）。
+
+把 CLK 接到 STC8G 的 **P5.4**，两板共地；建议串 100 Ω，先确认电压摆幅。
+
+注意：
+
+1. CLK 由**手机**产生，不是 C8051 产生；手机不在 SIM 活动状态时可能没有时钟，
+   或时钟被停/变频。先用示波器确认频率和连续性。
+2. 手机 SIM 可能是 1.8 V/3.0 V；STC8G 在 3.3 V 下的 VIH 约 2.3 V。
+   如果实测高电平只有 1.8 V，需要电平转换/比较器后再进 P5.4。
+3. 板上的 C8051 早期 SKS au 固件只把 CLK 当 T0 输入，不会从该脚输出 ETU。
+   要做 C8051 侧 A/B，需要通过 C2 头重新烧录 `timing-tests/c8051/c8051_etu.hex`
+   或 `c8051_tx.hex`（会覆盖原测试固件，先备份）。
+4. 如果手机时钟不稳定，可以断开手机，用 3.57 MHz 信号源直接注入 CLK 网络，
+   同时供 C8051 和 STC8G 使用。
+5. C2 头的 CLK 与手机侧 CLK 是同一网络，接线时不要同时让手机和外部信号源驱动。
+
 ## 3. 期望波形
 
 | 项目 | 期望 |
