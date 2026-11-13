@@ -12,12 +12,11 @@ void Measure_Clock_And_Init(void)
 
     P_SW2 |= 0x80;                  /* EAXFR for extended SFRs */
 
-    /* P3.0 card reset (push-pull), P3.2/P3.3 quasi-bidirectional.
-     * P5.4 phone clock input (T0), P5.5 card I/O. */
-    P3M0 = 0x01; P3M1 = 0x00;
+    /* P3.2/P3.3 quasi-bidirectional; P3.0/P3.1 untouched for Monitor/ISP.
+     * P5.4 phone clock input (T0), P5.5 card I/O; CARD_RST is tied to RST_Phone. */
+    P3M0 = 0x00; P3M1 = 0x00;      /* P3.0/P3.1 left to Monitor-51/ISP */
     P5M0 = 0x00; P5M1 = 0x00;
     IO_Phone = 1;
-    RST_GSM = 1;
 
     /* T0 = 16-bit counter on P5.4, T1 = 16-bit timer, both at F_CPU. */
     AUXR = 0xC0;                    /* T0x12 = T1x12 = 1 */
@@ -34,9 +33,8 @@ void Measure_Clock_And_Init(void)
     timer1_val = ((unsigned int)TH1 << 8) | TL1;
     calc_temp = (unsigned long)timer1_val * 93;
     ETU_TICKS = (unsigned int)(calc_temp / 64);
-    /* 372 clocks/ETU at 3.57 MHz on a 24 MHz CPU is about 2500 ticks. */
     if (ETU_TICKS < 64 || ETU_TICKS > 60000)
-        ETU_TICKS = 2500;
+        ETU_TICKS = SKS_FALLBACK_ETU_TICKS;
     HALF_ETU_TICKS = ETU_TICKS / 2;
 
     /* Timer0: 16-bit auto-reload for the ETU; Timer1: 16-bit for delays. */

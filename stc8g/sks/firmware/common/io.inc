@@ -1,10 +1,13 @@
-void Delay_1us(void) { unsigned char i = 4; while(i--); }
+void Delay_1us(void) { unsigned char i = SKS_DELAY_1US_LOOPS; while(i--); }
 
 /* Timer1 is a 1T 16-bit timer in mode 1; 45 ticks cover the call overhead. */
 void Delay_Ticks(unsigned int ticks)
 {
     unsigned int reload;
-    if (ticks > 45) reload = 65536 - (ticks - 45); else reload = 65536 - 1;
+    if (ticks > SKS_DELAY_OVERHEAD)
+        reload = 65536 - (ticks - SKS_DELAY_OVERHEAD);
+    else
+        reload = 65536 - 1;
     TR1 = 0; TF1 = 0;
     TH1 = reload >> 8; TL1 = reload & 0xFF;
     TR1 = 1; while (!TF1); TR1 = 0;

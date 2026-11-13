@@ -35,13 +35,15 @@ STC8G1K08A-8PIN 只有 6 个 GPIO，映射为：
 | `IO_Phone` | P3.2 |
 | `RST_Phone` | P3.3（输入） |
 | `IO_GSM` | P5.5 |
-| `RST_GSM` | P3.0（输出） |
+| `CARD_RST` | 与 `RST_Phone` 并联（不占 GPIO） |
 | 手机 SIM CLK | P5.4（T0 外部计数） |
-| 预留 | P3.1（ISP TX） |
+| 预留 | P3.0/P3.1（STC Monitor-51 / ISP） |
 
 选择理由：
 
-- P3.0/P3.1 是 STC-ISP 下载口，只占用 P3.0 做卡复位，P3.1 保留。
+- P3.0/P3.1 留给 STC Monitor-51 串口仿真和 ISP 下载，固件不驱动。
+- 卡复位与手机复位硬件并联，省出一个 GPIO；正常流程与 SKS 的
+  `RST_GSM = RST_Phone` 一致，但故障时不能单独拉低卡复位。
 - P5.4 是 STC8G1K08A 的 T0 输入，正好用于 ETU 自动测量。
 - 卡侧 CLK 由手机 SIM 时钟直连卡座，不需要额外 GPIO。
 - 没有余量做硬件 UART；SKS 本身也不需要 UART。
@@ -94,8 +96,14 @@ TMOD = (TMOD & 0xF0) | 0x00;    /* T0 mode 0 auto-reload */
 `ETU_START()`/`ETU_WAIT()`（`board.h`）封装 Timer0 的 1T ETU 计时；
 `Delay_Ticks()`（`io.inc`）封装 Timer1。
 
-如果卡座没有时钟，测量会超时，`ETU_TICKS` 回退到 2500
-（24 MHz / 3.57 MHz 的 372 clocks/ETU）。
+核心速度与 ETU 的关系：ETU 由手机 SIM 时钟测量得到，`ETU_TICKS` 是 CPU tick
+数；CPU 变快时 `ETU_TICKS` 同比增大，实际 ETU 时间不变。需要校准的是
+`SKS_DELAY_1US_LOOPS`（推挽脉冲）和 `SKS_DELAY_OVERHEAD`（`Delay_Ticks` 开销）。
+无手机时钟时用 `SKS_FALLBACK_ETU_TICKS` 按 `SKS_F_CPU_HZ` 计算回退值。
+
+如果卡座没有时钟，测量会超时，`ETU_TICKS` 回退到
+`SKS_FALLBACK_ETU_TICKS`（24 MHz → 2500，36 MHz → 3751 ticks）。
+示波器验证见 `docs/timing-test.md`。
 
 ## 5. 内存
 
@@ -113,6 +121,8 @@ make                # SDCC，五个 profile
 
 Keil：`stc8g/keil/SKS_<profile>.uvproj`，器件参数为 8052 + 8 KB ROM +
 256 B IRAM + 1 KB XRAM；C51 编译/链接 0 警告 0 错误，Eval 版只受 2 KB 链接限制。
+时序测试工程 `SKS_timing_test.uvproj` / `SKS_timing_tx.uvproj` 小于 2 KB，
+Eval 版可直接生成 HEX。
 
 ## 7. 未验证项
 

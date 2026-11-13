@@ -78,11 +78,14 @@ SKS 源码结构：单一翻译单元 `SuperKeitaiSim.c` + `common/` + `profiles
 | IO_GSM | P0.5 | P5.5 |
 | RST_GSM | P0.6 | P3.0（输出） |
 | 手机 SIM CLK | P0.4（T0） | P5.4（T0） |
-| 预留 | — | P3.1（ISP TX） |
+| STC Monitor/ISP | — | P3.0/P3.1（保留） |
 
 - P5.4 必须保持普通 I/O，不要在 STC-ISP 中配置成 nRST。
+- 卡复位与手机复位硬件并联，P3.0/P3.1 留给 STC Monitor-51/ISP；
+  故障时不能单独拉低卡复位。
 - 卡侧 CLK 由手机 SIM 时钟直连卡座，不需要额外 GPIO。
 - 没有余量做硬件 UART；SKS 本身不使用 UART。
+- `SKS` 分支是 SKS 移植基线快照；`main` 是复位复用 + 时序测试变体。
 
 ### 定时器
 
@@ -102,7 +105,7 @@ au、softbank_type1/2/3、ntt_type1 五个入口；业务逻辑与 EF/ATR/STK �
 
 | 目标 | 命令 | 状态 |
 | --- | --- | --- |
-| SKS SDCC | `cd stc8g/sks && make` | 五个 profile 全部通过；6095–7023 字节 |
+| SKS SDCC | `cd stc8g/sks && make` | 五个 profile + 两个时序测试全部通过；1645–7021 字节 |
 | SKS Keil | `stc8g/keil/SKS_<profile>.uvproj` | 0 警告 0 错误；AU code=5838，SB1 code=6720；Eval 2 KB 限制 |
 | C8051 SDCC | `C8051` 分支 `firmware && make` | 通过，约 5.9 KB |
 | C8051 0x0200 | `make app0200` | 代码 0x0200–0x1739，避开配置页/0x1A00 |

@@ -18,8 +18,8 @@ SKS 是 Mr.SIM 的直系后代：移除 iPhone 4 相关内容，加入 au by KDD
 并扩展出 SoftBank / NTT 多套 profile。
 
 - 源码：`stc8g/sks/`（保留 SKS 的 common + profiles 结构，新增 `firmware_targets/`）
-- 引脚：P3.2 手机 I/O、P3.3 手机复位、P5.5 卡 I/O、P3.0 卡复位、
-  P5.4 手机 SIM 时钟（T0 外部计数）；P3.1 预留。
+- 引脚：P3.2 手机 I/O、P3.3 手机复位、P5.5 卡 I/O、P5.4 手机 SIM 时钟
+  （T0 外部计数）；卡复位与手机复位并联；P3.0/P3.1 留给 STC Monitor/ISP。
 - ETU：Timer0 外部计数测手机时钟，Timer0 做 16 位自动重装 ETU 定时，
   Timer1 做延时；无手机时钟时回退 2500 ticks。
 - 构建（SDCC，全部 profile）：
@@ -30,7 +30,7 @@ SKS 是 Mr.SIM 的直系后代：移除 iPhone 4 相关内容，加入 au by KDD
   ```
 
 - Keil：`stc8g/keil/SKS_<profile>.uvproj`（器件用 8052 + STC8G 参数）。
-- 详细说明：[stc8g/README.md](stc8g/README.md)、[stc8g/docs/porting.md](stc8g/docs/porting.md)。
+- 详细说明：[stc8g/README.md](stc8g/README.md)、[stc8g/docs/porting.md](stc8g/docs/porting.md)、[时序测试](stc8g/docs/timing-test.md)。
 - `stc8g/cpp/` 是旧版 Mr.SIM 重建的主机 C++ 参考实现，尚未同步 SKS；
   Keil C51 不支持 C++。
 
