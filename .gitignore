@@ -46,3 +46,8 @@ stc8g/sks/build/
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
+
+# Timing test deliverables (HEX are intentionally committed)
+!timing-tests/c8051/*.hex
+!timing-tests/stc8g/*.hex
+timing-tests/c8051/build/

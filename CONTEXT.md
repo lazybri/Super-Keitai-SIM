@@ -30,6 +30,7 @@
 - `stc8g/keil/SKS_<profile>.uvproj`：五个 Keil C51 工程
 - `stc8g/inc/`：STC8G 头文件（Keil / SDCC）
 - `stc8g/cpp/`：旧版 Mr.SIM 重建的主机 C++ 参考（未同步 SKS）
+- `timing-tests/`：C8051F300 / STC8G1K08A 时序 A/B 测试固件与 HEX
 
 `C8051` 关键文档：
 
