@@ -26,7 +26,7 @@ SKS 原始 C8051F300 使用：
 | `RST_Phone` | P0.1（输入） |
 | `IO_GSM` | P0.5 |
 | `RST_GSM` | P0.6 |
-| 手机 SIM CLK | P0.4（T0 外部计数） |
+| 手机 SIM CLK | P0.2（T0 外部计数，XBR0/XBR2 路由） |
 
 STC8G1K08A-8PIN 只有 6 个 GPIO，映射为：
 

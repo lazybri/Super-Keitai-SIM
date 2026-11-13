@@ -1,5 +1,5 @@
 /* C8051F300 ETU test: P0.0 toggles once per ETU.
- * Feed 3.57 MHz to P0.4 (T0) or rely on the bench fallback.
+ * Feed 3.57 MHz to P0.2 (T0) or rely on the bench fallback.
  * P0.0 is used so the C2D debug pin (P0.7) stays free for programming. */
 #include "c8051_timing.h"
 
