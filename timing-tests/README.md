@@ -73,12 +73,25 @@ Keil 工程在 `stc8g/keil/SKS_timing_*.uvproj`。
 - GSM 卡座 `50c8…`：pin 3 = CLK；
 - **5-pin C2 下载头 `e62af…`：pin 3 = CLK**，pin 4 = C2D，pin 5 = C2CK，pin 1 = VCC，pin 2 = GND。
 
+实物板照片（V0.6）对应关系：
+
+- 左上角 5-pin 头丝印 **`V G C D K`**：pin1=VCC、pin2=GND、
+  **pin3=CLK（手机 SIM 时钟）**、pin4=C2D、pin5=C2CK；
+- 左侧 FPC 座标 **Phone**，是手机侧连接器；
+- 右侧两个 SIM 卡座分别是 **au** 和 **GSM**；
+- 左侧两个 2-pin 测试点是 `au D R` / `Phone D R`（数据/复位），不是时钟；
+- 左下 5-pin `GND VPP I/O RST VCC` 是卡侧测试点，也不是手机时钟。
+
 因此可以直接引出：
 
-- **最方便**：5-pin C2 头的 **pin 3（CLK）**；
-- 或手机侧连接器 pin 4；
+- **最方便**：左上 5-pin C2 头的 **pin 3（丝印 C = CLK）**；
+- 或手机 FPC 连接器的 CLK 引脚；
 - 或任一 SIM 卡座 pin 3；
 - 或用示波器探 C8051 U1 pin 4（P0.2）。
+
+注意：这个 `CLK` 是**输入网络**，由手机提供；5-pin 头的 C 脚不是 C8051
+输出的时钟。用 C2 头烧录 C8051 测试固件时，最好断开手机，避免手机和
+编程器同时驱动 CLK。
 
 把 CLK 接到 STC8G 的 **P5.4**，两板共地；建议串 100 Ω，先确认电压摆幅。
 
