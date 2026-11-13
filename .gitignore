@@ -42,6 +42,7 @@ firmware/keil/build.log
 stc8g/build/
 stc8g/keil/build/
 stc8g/cpp/build/
+stc8g/sks/build/
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake

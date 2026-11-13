@@ -7,7 +7,7 @@
 
   <Targets>
     <Target>
-      <TargetName>STC8G1K08A</TargetName>
+      <TargetName>softbank_type3</TargetName>
       <ToolsetNumber>0x0</ToolsetNumber>
       <ToolsetName>MCS-51</ToolsetName>
       <TargetOption>
@@ -32,7 +32,7 @@
           <SFDFile></SFDFile>
           <UseEnv>0</UseEnv>
           <BinPath></BinPath>
-          <IncludePath>..\inc;..\src</IncludePath>
+          <IncludePath>..\sks;..\inc</IncludePath>
           <LibPath></LibPath>
           <RegisterFilePath>Cygnal\</RegisterFilePath>
           <DBRegisterFilePath>Cygnal\</DBRegisterFilePath>
@@ -44,7 +44,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\build\</OutputDirectory>
-          <OutputName>FOMACracker_STC8G</OutputName>
+          <OutputName>SKS_softbank_type3</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
@@ -295,7 +295,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\inc;..\src</IncludePath>
+              <IncludePath>..\sks;..\inc</IncludePath>
             </VariousControls>
           </C51>
           <Ax51>
@@ -343,17 +343,11 @@
           </Lx51>
         </Target51>
       </TargetOption>
-            <Groups>
+                  <Groups>
         <Group>
           <GroupName>Application</GroupName>
           <Files>
-            <File><FileName>main.c</FileName><FileType>1</FileType><FilePath>..\src\main.c</FilePath></File>
-            <File><FileName>protocol.c</FileName><FileType>1</FileType><FilePath>..\src\protocol.c</FilePath></File>
-            <File><FileName>serial.c</FileName><FileType>1</FileType><FilePath>..\src\serial.c</FilePath></File>
-            <File><FileName>flashcfg.c</FileName><FileType>1</FileType><FilePath>..\src\flashcfg.c</FilePath></File>
-            <File><FileName>board.c</FileName><FileType>1</FileType><FilePath>..\src\board.c</FilePath></File>
-            <File><FileName>tables.c</FileName><FileType>1</FileType><FilePath>..\src\tables.c</FilePath></File>
-            <File><FileName>globals.c</FileName><FileType>1</FileType><FilePath>..\src\globals.c</FilePath></File>
+            <File><FileName>softbank_type3.c</FileName><FileType>1</FileType><FilePath>..\sks\firmware_targets\softbank_type3.c</FilePath></File>
           </Files>
         </Group>
         <Group>
@@ -365,7 +359,7 @@
         <Group>
           <GroupName>Headers</GroupName>
           <Files>
-            <File><FileName>app.h</FileName><FileType>5</FileType><FilePath>..\src\app.h</FilePath></File>
+            <File><FileName>board.h</FileName><FileType>5</FileType><FilePath>..\sks\firmware\common\board.h</FilePath></File>
             <File><FileName>STC8G.H</FileName><FileType>5</FileType><FilePath>..\inc\STC8G.H</FilePath></File>
           </Files>
         </Group>

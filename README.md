@@ -1,7 +1,7 @@
 # FOMACracker
 
-C8051F300 **SIM 卡贴**固件（Mr.SIM 系列，取自 PC 端固件更新软件）的逆向分析，
-以及 **STC8G1K08A** 平台的完整移植工程。
+C8051F300 **Mr.SIM / SIM 卡贴**固件的逆向分析，以及其直系后代
+**SKS（SuperKeitaiSim）** 在 **STC8G1K08A** 平台上的重写工程。
 
 项目背景、分支结构、关键结论与工具链状态见 [CONTEXT.md](CONTEXT.md)。
 
@@ -9,24 +9,33 @@ C8051F300 **SIM 卡贴**固件（Mr.SIM 系列，取自 PC 端固件更新软件
 
 | 位置 | 内容 |
 | --- | --- |
-| `stc8g/`（`main` 分支） | STC8G1K08A 适配工程：Keil C51、SDCC、C++17 参考实现与测试 |
-| `C8051` 分支 | 原始 C8051F300 固件、反汇编、Keil 工程、业务逻辑与对比文档 |
+| `stc8g/`（`main` 分支） | SKS 源码的 STC8G1K08A 移植，含 au / SoftBank / NTT 五个 profile |
+| `C8051` 分支 | 原始 C8051F300 2.23 镜像、反汇编、Keil 工程、业务逻辑与对比文档 |
 
-## STC8G1K08A 工程（`stc8g/`）
+## STC8G1K08A 工程（SKS）
 
-- 引脚：P3.2 卡 I/O、P3.3 主机线、P5.4 卡复位、P5.5 LED、P3.0/P3.1 UART1。
-- 配置记录：Flash/EEPROM **0x1E00**（最后 512 字节扇区）。
-- 构建：
+SKS 是 Mr.SIM 的直系后代：移除 iPhone 4 相关内容，加入 au by KDDI 解锁，
+并扩展出 SoftBank / NTT 多套 profile。
+
+- 源码：`stc8g/sks/`（保留 SKS 的 common + profiles 结构，新增 `firmware_targets/`）
+- 引脚：P3.2 手机 I/O、P3.3 手机复位、P5.5 卡 I/O、P3.0 卡复位、
+  P5.4 手机 SIM 时钟（T0 外部计数）；P3.1 预留。
+- ETU：Timer0 外部计数测手机时钟，Timer0 做 16 位自动重装 ETU 定时，
+  Timer1 做延时；无手机时钟时回退 2500 ticks。
+- 构建（SDCC，全部 profile）：
+
   ```bash
-  cd stc8g && make                 # SDCC，产出 build/stc8g.ihx
-  # 或打开 stc8g/keil/STC8G1K08A.uvproj
+  cd stc8g/sks
+  make
   ```
-- C++17 参考实现与测试：
-  ```bash
-  cd stc8g/cpp
-  cmake -S . -B build && cmake --build build && ./build/firmware_tests
-  ```
+
+- Keil：`stc8g/keil/SKS_<profile>.uvproj`（器件用 8052 + STC8G 参数）。
 - 详细说明：[stc8g/README.md](stc8g/README.md)、[stc8g/docs/porting.md](stc8g/docs/porting.md)。
+- `stc8g/cpp/` 是旧版 Mr.SIM 重建的主机 C++ 参考实现，尚未同步 SKS；
+  Keil C51 不支持 C++。
+
+实测大小：AU 6095 字节（SDCC）/ 5838 字节（C51），SoftBank/NTT 约 7021 字节
+（SDCC）/ 6720 字节（C51），均在 8 KB Flash 内。
 
 ## 原始 C8051F300 分析
 
@@ -41,9 +50,8 @@ git checkout C8051
 
 ## 说明
 
-- 原固件只覆盖应用段 0x0200–0x16FF；bootloader、0x1800 配置默认值与
-  0x1A00 例程不在镜像中。
-- STC-ISP 6.97C 已安装在 Wine 前缀，启动器：
-  `~/tools/stc-isp/stc-isp.sh`；STC8G 头文件已放入
-  `C:\Keil_v5\C51\INC\STC\STC8G.H`。
+- 2.23 镜像是较早日期的 Mr.SIM 应用段（0x0200–0x16FF）；SKS 是后续源码线，
+  两者不是逐字节同一版本。
+- 原 C8051 镜像缺 bootloader、0x1800 配置默认值与 0x1A00 例程。
+- STC-ISP 6.97C 已装在 Wine 前缀，启动器：`~/tools/stc-isp/stc-isp.sh`。
 - 两个项目均未在真实硬件上运行验证。

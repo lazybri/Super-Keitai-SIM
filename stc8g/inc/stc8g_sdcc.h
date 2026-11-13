@@ -50,6 +50,7 @@ __sfr __at (0xF5) IAP_TPS;
 __sbit __at (0x8C) TR0;
 __sbit __at (0x8D) TF0;
 __sbit __at (0x8E) TR1;
+__sbit __at (0x8F) TF1;
 __sbit __at (0x99) TI;
 __sbit __at (0x98) RI;
 __sbit __at (0xAF) EA;

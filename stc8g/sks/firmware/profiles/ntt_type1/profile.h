@@ -1,0 +1,5 @@
+#ifndef SKS_PROFILE_NTT1_H
+#define SKS_PROFILE_NTT1_H
+#define SKS_PROFILE_NTT1_BYTES 1,0,1,0,0xFF,0xFF,1,1,1,1
+#endif
+

@@ -1,0 +1,5 @@
+#ifndef SKS_PROFILE_SB2_H
+#define SKS_PROFILE_SB2_H
+#define SKS_PROFILE_SB2_BYTES 2,0,1,0,0xFF,0xFF,0,1,1,1
+#endif
+

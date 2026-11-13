@@ -1,115 +1,123 @@
-# STC8G1K08A 移植说明
+# SKS → STC8G1K08A 移植说明
 
-## 1. 移植策略
+## 1. 源码结构
 
-业务逻辑（`protocol.c`、`tables.c`、`globals.c`、`main.c`）尽量保持与
-C8051F300 版一致，只替换三类硬件相关代码：
+SKS 采用“单一翻译单元 + profile”结构：
 
-| 模块 | C8051F300 | STC8G1K08A |
-| --- | --- | --- |
-| 引脚 | P0.0/P0.1/P0.2 | P3.2/P3.3/P5.4 |
-| 定时/串口 | TH0/TL0、SBUF0/SCON0 | TH0/TL0、SBUF/SCON（UART1） |
-| 配置存储 | PSCTL/FLKEY 自写 Flash | IAP 寄存器 + EEPROM 扇区 |
+- `sks/SuperKeitaiSim.c`：目标组合入口。先由 `firmware_targets/<name>.c`
+  选中 profile，再依次包含 board、EF/ATR、io、clock，以及 au 的
+  `component.inc` 或非 au 的 `hal.h`/`bridge.h`。
+- `firmware/common/`：GPIO、时钟/ETU、延时、T=0 会话、状态机、桥接逻辑。
+- `firmware/profiles/<name>/`：每个 profile 自己的 EF 数据、ATR、STK、
+  10 字节行为记录和入口组件。
+- `firmware_targets/`：本次新增的五个入口包装，负责定义 profile 并包含
+  `SuperKeitaiSim.c`。
 
-`serial.c` 通过 `hal_line_write/hal_line_read` 访问两个软件 UART 引脚；
-`flashcfg.c` 用 IAP 读/写 0x1E00 扇区；`board.c` 负责时钟、端口模式、
-定时器和 UART 初始化。
+au 是原始 Mr.SIM/au 实现（`component.inc` 直接定义 `main`）；
+SoftBank/NTT 走 `bridge.h` + `session.inc` 的通用桥接/重写路径。
 
-## 2. 引脚选择
+## 2. 硬件信号
 
-STC8G1K08A-8PIN 只有 6 个 GPIO：P3.0–P3.3、P5.4、P5.5。
+SKS 原始 C8051F300 使用：
 
-- **P3.0/P3.1**：保留给 UART1 和 STC-ISP 下载（下载时需要 P3.0/P3.1）。
-- **P3.2/P3.3**：软件 UART 的卡侧/主机侧。
-- **P5.4**：卡复位输出。P5.4 在 STC-ISP 中可配置为 nRST；本工程把它当普通 I/O，
-  下载时不要勾选“P5.4 作为复位脚”。
-- **P5.5**：状态 LED，低电平点亮。
-- 上电时 P3.0/P3.1/P3.2 同时为低会触发 USB-ISP 检测，正常运行时
-  `board_init` 会把 P3.2 配成准双向、P5.4 拉低，避免误入下载模式。
-
-## 3. 时钟与定时
-
-### Timer0（软件 UART 位定时）
-
-STC8G 的 Timer0 模式 0 是 **16 位自动重装**：
-
-```c
-TMOD = 0x20;        /* T1 模式 2，T0 模式 0 */
-AUXR &= ~0xC0;      /* 两个定时器都用 12T */
-TR0 = 0; TF0 = 0;
-```
-
-`delay_t0(reload)` 写入 TH0/TL0（重装值），启动后等待 TF0，再停止。
-原固件的重装值直接沿用：
-
-| 用途 | 重装值 |
+| 信号 | C8051F300 |
 | --- | --- |
-| 起始位/停止位 | 0xFE8F |
-| 数据位 | 0xFE91 / 0xFE92 |
-| `delay_cycles` 周期 | 0xFE8C |
+| `IO_Phone` | P0.0 |
+| `RST_Phone` | P0.1（输入） |
+| `IO_GSM` | P0.5 |
+| `RST_GSM` | P0.6 |
+| 手机 SIM CLK | P0.4（T0 外部计数） |
 
-24 MHz、12T 下，一个计数 0.5 µs；0xFE8F → 369 计数 ≈ 184.5 µs，
-约 5.4 kbaud。若 IRC 改为其他频率，位时间按比例变化；需要固定波特率时，
-可按 `bit_time = (65536 - reload) * 12 / Fosc` 反算重装值。
+STC8G1K08A-8PIN 只有 6 个 GPIO，映射为：
 
-### Timer1（UART1 波特率）
+| 信号 | STC8G1K08A |
+| --- | --- |
+| `IO_Phone` | P3.2 |
+| `RST_Phone` | P3.3（输入） |
+| `IO_GSM` | P5.5 |
+| `RST_GSM` | P3.0（输出） |
+| 手机 SIM CLK | P5.4（T0 外部计数） |
+| 预留 | P3.1（ISP TX） |
+
+选择理由：
+
+- P3.0/P3.1 是 STC-ISP 下载口，只占用 P3.0 做卡复位，P3.1 保留。
+- P5.4 是 STC8G1K08A 的 T0 输入，正好用于 ETU 自动测量。
+- 卡侧 CLK 由手机 SIM 时钟直连卡座，不需要额外 GPIO。
+- 没有余量做硬件 UART；SKS 本身也不需要 UART。
+
+## 3. 端口模式
+
+SKS 通过 `P0MDOUT |= 0x01/0x20` 在发送 1 时短暂切推挽，发送 0 时回到准双向。
+STC8G 对应寄存器是 `P3M0/P3M1`、`P5M0/P5M1`，`board.h` 提供：
 
 ```c
-SCON = 0x40;        /* 模式 1，只发送 */
-TH1 = TL1 = 0xF9;   /* 24 MHz / (12 * 32 * 7) ≈ 8.9 kbaud */
-TR1 = 1;
+IO_PHONE_PUSH()    P3M0 |= 0x04; P3M1 &= ~0x04;
+IO_PHONE_RELEASE() P3M0 &= ~0x04; P3M1 &= ~0x04;
+IO_GSM_PUSH()      P5M0 |= 0x20; P5M1 &= ~0x20;
+IO_GSM_RELEASE()   P5M0 &= ~0x20; P5M1 &= ~0x20;
 ```
 
-`hw_tx` 用于日志镜像和 `fatal` 输出；主机侧主通道仍是软件 UART。
+`RST_GSM`（P3.0）配成推挽输出；`RST_Phone`（P3.3）、`IO_Phone`（P3.2）、
+`IO_GSM`（P5.5）、`P5.4` 默认准双向。
 
-## 4. IAP / 配置记录
+## 4. 定时器重排
 
-STC8G 的 IAP 寄存器：
+SKS 原实现：
 
-| 寄存器 | 地址 | 用途 |
-| --- | --- | --- |
-| `IAP_DATA` | 0xC2 | 数据 |
-| `IAP_ADDRH/L` | 0xC3/0xC4 | 地址 |
-| `IAP_CMD` | 0xC5 | 1 读、2 写、3 擦除扇区 |
-| `IAP_TRIG` | 0xC6 | 写 0x5A、0xA5 触发 |
-| `IAP_CONTR` | 0xC7 | bit7 使能 |
-| `IAP_TPS` | 0xF5 | 等待周期 = Fosc(MHz) |
+- **Timer2**：ETU 位定时（16 位自动重装，1T）。
+- **Timer0**：`Delay_Ticks`（16 位，强制 1T）。
+- **Timer0 外部计数 + Timer1**：测量手机 SIM CLK，得到 `ETU_TICKS`。
 
-访问前需要 `P_SW2 |= 0x80`（EAXFR）。擦除粒度 **512 字节**。
+STC8G1K08A 没有 Timer2，因此：
 
-- 配置区：**0x1E00–0x1FFF**（8 KB Flash 的最后一个扇区）。
-- 代码：当前约 0x0000–0x1ABC，未越过 0x1E00。
-- STC-ISP 下载时把 EEPROM 大小设为 512 字节或 1 KB；若设为 0，
-  0x1E00 仍是普通 Flash，IAP 仍可写，但不会作为 EEPROM 保留。
-- `cfg_byte()` 用 IAP 读；`load_cfg()` 缓存到 `cfg[]`；
-  `flash_write_cfg()` 先擦除扇区再逐字节写。
+| 功能 | STC8G 实现 |
+| --- | --- |
+| ETU 位定时 | **Timer0**，16 位自动重装，1T |
+| `Delay_Ticks` | **Timer1**，16 位，1T |
+| 手机时钟测量 | **T0 外部计数（P5.4） + Timer1 1T** |
 
-## 5. 内存布局
+关键代码：
 
-- `DATA`：标量、49 字节 `cfg[]`、位标志。
-- `IDATA` 0x80–0xFF：栈（`SP=0xFF`）。
-- `XDATA`（1 KB）：`ram63[0x30]`，即命令/帧缓冲区；宏 `cmd`/`rx` 映射到它。
-- 代码表 `tables.c` 保持 `code` 空间，位置由链接器决定。
+```c
+AUXR = 0xC0;      /* T0x12 = T1x12 = 1 */
+TMOD = 0x15;      /* T1 timer mode 1, T0 counter mode 1 */
+TH0=TL0=TH1=TL1=0;
+TR1=1; TR0=1;
+while (TH0 == 0) ;              /* 256 external clocks */
+TR1=0; TR0=0;
+timer1_val = (TH1<<8)|TL1;
+ETU_TICKS = (unsigned long)timer1_val * 93 / 64;
+TMOD = (TMOD & 0xF0) | 0x00;    /* T0 mode 0 auto-reload */
+```
 
-## 6. C++ 参考实现
+`ETU_START()`/`ETU_WAIT()`（`board.h`）封装 Timer0 的 1T ETU 计时；
+`Delay_Ticks()`（`io.inc`）封装 Timer1。
 
-`cpp/` 用 C++17 重写了同一套业务逻辑，接口是**字节级 HAL**：
+如果卡座没有时钟，测量会超时，`ETU_TICKS` 回退到 2500
+（24 MHz / 3.57 MHz 的 372 clocks/ETU）。
 
-- `sendHost/sendCard/recvHost/recvCard`：替代软件 UART 的位操作；
-- `cfgRead/cfgWrite`：替代 IAP；
-- `delayCycles`：忽略真实时序，仅保留调用顺序；
-- `frameReceive()`：卡→主机帧解析；
-- `step()`：一次主机命令的主循环迭代。
+## 5. 内存
 
-测试覆盖：ICCID、EF_AD、MSISDN、SST+GET RESPONSE、LOCI 7+4 字节流程、
-CLA 0x43 配置字节读写、0x3B 帧转发、未知 INS 的 fatal。
+- SKS 的 `buffer[112]`、`SKS_State`、`sks_loci_saved` 在 STC8G 上放到
+  **1 KB XRAM**：`#define idata xdata`（C51）/ `__xdata`（SDCC）。
+- IDATA 0x80–0xFF 全部留给栈（启动文件 `SP=0xFF`）。
+- 代码/EF 表在 code 区；当前最大 profile 约 7 KB，8 KB Flash 内。
 
-C++ 工程只用于主机仿真/回归；Keil C51 不支持 C++，8051 目标请用 C 工程。
+## 6. 构建
+
+```bash
+cd stc8g/sks
+make                # SDCC，五个 profile
+```
+
+Keil：`stc8g/keil/SKS_<profile>.uvproj`，器件参数为 8052 + 8 KB ROM +
+256 B IRAM + 1 KB XRAM；C51 编译/链接 0 警告 0 错误，Eval 版只受 2 KB 链接限制。
 
 ## 7. 未验证项
 
-1. 真实 STC8G1K08A 板上的软件 UART 位定时与上位机/手机速率匹配。
-2. STC-ISP 的 IRC 实际频率与 EEPROM 分区设置。
-3. P5.4 复位脚配置（必须保持普通 I/O）。
-4. 原 0x1A00 外部例程缺失；`cmd43` 的 0x33 分支为空桩。
-5. 配置记录 49 字节的业务默认值未知，当前为 0xFF。
+1. 真实 STC8G1K08A 板上的 ETU 测量与软件 UART 眼图。
+2. P5.4 的 T0 复用是否与具体封装一致。
+3. 手机 SIM CLK 的频率范围与 `ETU_TICKS` 回退值。
+4. 卡侧复位与手机复位的时序（SKS 逻辑把 `RST_GSM` 跟随 `RST_Phone`）。
+5. 各 profile 对应的运营商/机型实测。
