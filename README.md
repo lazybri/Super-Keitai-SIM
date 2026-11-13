@@ -1,5 +1,9 @@
 # FOMACracker
 
+> 本分支的 `SKS/` 是用户提供的 **SuperKeitaiSim（SKS）** 源码树：Mr.SIM 的直系后代，
+> 移除了 iPhone 4 相关内容并加入 au by KDDI 解锁。STC8G 平台的移植在 `main` 分支的
+> `stc8g/sks/`。
+
 FOMA / SIM **卡贴**固件的逆向分析与重建（私有仓库）。镜像取自 PC 端固件更新软件的应用段。
 
 ## 仓库内容

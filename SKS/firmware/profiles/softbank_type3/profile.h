@@ -1,0 +1,5 @@
+#ifndef SKS_PROFILE_SB3_H
+#define SKS_PROFILE_SB3_H
+#define SKS_PROFILE_SB3_BYTES 6,0,1,0,0x40,0,0,0,0,0
+#endif
+
