@@ -1,0 +1,12 @@
+Net,STC8G pin,Connects to,Notes
+PHONE_IO,P3.2,Phone FPC I/O,
+PHONE_RST,P3.3,Phone FPC RST; AU_RST; GSM_RST,Tied card resets
+PHONE_CLK,P5.4 / T0,Phone FPC CLK; AU CLK; GSM CLK,Shared clock
+CARD_IO,P5.5,SW1 common,
+AU_IO,,SW1 position 1,10k pull-up to VCC
+GSM_IO,,SW1 position 2,10k pull-up to VCC
+ISP_RX,P3.0,5-pin header D,10k pull-up
+ISP_TX,P3.1,5-pin header K,10k pull-up
+VCC,VCC,Phone FPC VCC; AU VCC; GSM VCC; 5-pin V,3.0 V typical
+GND,GND,Phone FPC GND; AU GND; GSM GND; 5-pin G; EP,
+CLK_TEST,P5.4,5-pin header C,Same as PHONE_CLK

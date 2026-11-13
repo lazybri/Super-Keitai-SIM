@@ -31,6 +31,7 @@
 - `stc8g/inc/`：STC8G 头文件（Keil / SDCC）
 - `stc8g/cpp/`：旧版 Mr.SIM 重建的主机 C++ 参考（未同步 SKS）
 - `timing-tests/`：C8051F300 / STC8G1K08A 时序 A/B 测试固件与 HEX
+- `hardware/stc8g-dfn8-test-board/`：STC8G1K08A-DFN8 完整测试板改造方案、网表、BOM
 
 `C8051` 关键文档：
 
