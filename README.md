@@ -11,7 +11,7 @@ C8051F300 **Mr.SIM / SIM 卡贴**固件的逆向分析，以及其直系后代
 | --- | --- |
 | `stc8g/`（`main` 分支） | SKS 源码的 STC8G1K08A 移植，含 au / SoftBank / NTT 五个 profile |
 | `timing-tests/` | C8051F300 / STC8G1K08A 时序 A/B 测试固件、HEX 与[采购清单](timing-tests/BOM.md) |
-| `hardware/` | 基于 au 测试板的 STC8G1K08A-DFN8 完整测试板改造方案、网表与 BOM |
+| `hardware/` | STC8G1K08A-DFN8 测试板（4 层）、C8051 单槽测试板、STC8G 生产 FPC、SIM-105 下载板、2FF mini-SIM 转接卡；含原生 EasyEDA Pro 工程、KiCad 源文件与 Gerber |
 | `C8051` 分支 | 原始 C8051F300 2.23 镜像、反汇编、Keil 工程、业务逻辑与对比文档 |
 
 ## STC8G1K08A 工程（SKS）
