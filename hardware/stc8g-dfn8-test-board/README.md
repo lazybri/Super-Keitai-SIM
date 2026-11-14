@@ -74,10 +74,14 @@
 8 KB 的 1K08A**；STK 开、或要同时放 au + NTT/SB 时用 17 KB 的 1K17A。
 两者封装/脚位相同，PCB 不用改。
 
-> 注意：1K08A 是 8 KB 代码 + 独立固定 4 KB EEPROM，**代码区不能自写**；
-> 可用 `IAP_CONTR=0x60` 软复位到系统区，由 STC 系统 ISP（UART 或软件 USB）
-> 更新，不需要编程器。PCSC/自定义 BL 更新固件必须用 IAP 型的 1K17A。
+> 注意：1K08A 的 8 KB 代码和 4 KB EEPROM 是**同一片 12 KB 物理 Flash 里的固定划分**
+> （不是两颗独立存储器，也不能在 ISP 下载时自定义比例）；code 区不能通过 IAP 自写，
+> EEPROM 区也不能取指。可用 `IAP_CONTR=0x60` 软复位到系统区，由 STC 系统 ISP
+> （UART 或软件 USB）更新，不需要编程器。PCSC/自定义 BL 更新固件必须用 IAP 型的 1K17A。
 > 1K08A 适合固定固件、台架测试和在线仿真（1K17A 不支持仿真/USB 下载）。
+>
+> 当前开发顺序：先用本测试板的 **1K08A** 调单个 profile 的 ETU/软件 UART 时序；
+> 时序稳定后，生产 FPC 换 **1K17A**，再做 PCSC bootloader/app 分区。
 
 | 引脚 | 名称 | 板上连接 | 网络 |
 | --- | --- | --- | --- |

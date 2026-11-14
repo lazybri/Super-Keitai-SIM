@@ -133,14 +133,20 @@ au、softbank_type1/2/3、ntt_type1 五个入口；业务逻辑与 EF/ATR/STK �
   关掉后 7231 → 7004 B。需要 STK 菜单时改为 1（17 KB 版）。
 - 运行时 `sks_active_mode()` 目前固定返回 `SKS_MODE_SB1`；等 PCSC 配置层
   接入后，按存储的 mode 选择实际 profile。
-- **1K08A 的存储结构**：8 KB 代码 Flash + **独立的固定 4 KB EEPROM**
-  （IAP 地址 0x0000–0x0FFF，MOVC 0x2000–0x2FFF）。4 KB EEPROM 可以存 config，
-  但代码区不能通过 IAP 自写——不能用自定义 BL 更新 app；不过可写
-  `IAP_CONTR=0x60` 软复位到系统区，用 STC 系统 ISP（UART，或 1K08A 的软件 USB）
-  更新，不需要编程器（手册附录 M）。
-- **1K17A 是 IAP 型**：ISP 下载时可把整个 17 KB 设为 EEPROM/代码重叠区，
-  用户程序能改写整片 Flash，才能实现 PCSC 无编程器更新。示例布局
-  BL 512 + au 6093 + ntt_sb 7231 + config 512 = 14348 B，在 17408 B 内余约 3 KB。
+- **1K08A 的存储结构**：同一片 **12 KB 物理 Flash** 中固定划分为 8 KB 代码
+  （0000h–1FFFh）+ **4 KB EEPROM**（IAP 地址 0000h–0FFFh，MOVC 2000h–2FFFh）；
+  不是两颗独立存储器，也不能在 ISP 下载时自定义这个比例。4 KB EEPROM 可以存
+  config，但 **code 区不能通过 IAP 自写**，EEPROM 区也不能取指，所以不能用自定义
+  BL 更新 app；可写 `IAP_CONTR=0x60` 软复位到系统区，用 STC 系统 ISP（UART，
+  或 1K08A 的软件 USB）更新，不需要编程器（手册附录 M）。
+- **1K17A 是 IAP 型**：ISP 下载时可自定义 EEPROM 大小，整个 17 KB 都可执行，
+  用户程序能改写 app 所在区域，才能实现 PCSC 无编程器更新。典型布局是
+  **BL 放 code 区、app 放 EEPROM 区**（BL 受保护，app 可被 IAP 擦写）。
+  示例布局 BL 512 + au 6093 + ntt_sb 7231 + config 512 = 14348 B，
+  在 17408 B 内余约 3 KB。
+- **开发路线**：先用 **1K08A 测试板**调单个 profile 的时序（ETU/软件 UART），
+  时序稳定后生产 FPC 换 **1K17A**，再做 PCSC bootloader/app 分区。
+  1K08A 板继续保留作台架测试和在线仿真。
 - 1K08A 支持软件 USB 直接下载和在线仿真（仿真占 XDATA 0x0100–0x03FF；
   当前固件 XDATA 只有 158 B，可用）；1K17A 官方选型表这两项标为不支持。
 - 单看 8 KB 代码空间：`ntt_sb` 7231 B（STK 开）或 7004 B（STK 关）都放得下；
