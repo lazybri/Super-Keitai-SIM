@@ -8,7 +8,7 @@
 #define idata xdata
 #endif
 
-/* STC8G1K08A-8PIN mapping for the SKS dual-SIM interposer.
+/* STC8G1K08A/1K17A-8PIN mapping for the SKS SIM interposer (one user card).
  *
  *   P3.2  IO_Phone    phone-side SIM I/O
  *   P3.3  RST_Phone   phone-side reset (input)

@@ -3,7 +3,7 @@ SDCC    ?= sdcc
 BUILD   ?= build
 F_CPU_HZ ?= 24000000
 CFLAGS  = -mmcs51 --model-small --iram-size 256 --xram-size 1024 -DSKS_F_CPU_HZ=$(F_CPU_HZ)UL -I. -I../inc
-TARGETS = au softbank_type1 softbank_type2 softbank_type3 ntt_type1
+TARGETS = au ntt_sb softbank_type1 softbank_type2 softbank_type3 ntt_type1
 TEST_TARGETS = timing_test timing_tx
 
 all: $(addprefix $(BUILD)/,$(addsuffix .ihx,$(TARGETS))) \

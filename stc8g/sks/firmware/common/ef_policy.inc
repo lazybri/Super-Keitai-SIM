@@ -1,3 +1,9 @@
+#ifdef SKS_MULTI_PROFILE
+#define SKS_IMSI_AT(n) (sks_imsi_table[sks_profile_index(s->mode)][(n)])
+#else
+#define SKS_IMSI_AT(n) (sks_imsi[(n)])
+#endif
+
 /* Transform a complete, successful card response. No T=0 ACK/SW bytes here.
  * Return 1 if file data was replaced. Unknown paths remain physical-card data. */
 static sks_u8 sks_transform(SKS_State idata *s, sks_u8 cla, sks_u8 ins,
@@ -38,7 +44,7 @@ static sks_u8 sks_transform(SKS_State idata *s, sks_u8 cla, sks_u8 ins,
 #if SKS_IMSI_ENABLED
         if(mask&((sks_u16)1<<s->remaining)) {
             bytes[0]=8; idx=sks_flag(s,6)?3:8;
-            for(i=0;i<idx;i++) bytes[i+1]=sks_imsi[i]; return 1;
+            for(i=0;i<idx;i++) bytes[i+1]=SKS_IMSI_AT(i); return 1;
         }
 #endif
         return 0;
