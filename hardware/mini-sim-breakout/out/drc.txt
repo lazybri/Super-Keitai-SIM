@@ -1,0 +1,2 @@
+pads=14 traces=6
+clearance/edge violations: 0

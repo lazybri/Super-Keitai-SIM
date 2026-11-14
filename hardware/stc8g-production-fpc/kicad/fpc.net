@@ -1,0 +1,568 @@
+(export
+	(version "E")
+	(design
+		(source "/home/zsyizh/proj/FOMACracker/hardware/stc8g-production-fpc/kicad/stc8g_fpc.kicad_sch")
+		(date "2026-11-14T09:31:30")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "stc8g_fpc.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "U1")
+			(value "STC8G1K17A")
+			(footprint "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.7x2.05mm")
+			(fields
+				(field
+					(name "Footprint") "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.7x2.05mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "stc8g_fpc")
+				(part "STC8G_DFN8")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "stc8g_fpc")
+			)
+			(property
+				(name "Sheetfile")
+				(value "stc8g_fpc.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "063cdd61-7426-5903-bafd-5faca4b3eb1a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "SIM2")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "stc8g_fpc")
+				(part "SIM2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "stc8g_fpc")
+			)
+			(property
+				(name "Sheetfile")
+				(value "stc8g_fpc.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5d8cfebf-e2a3-5756-8b76-e90a11f5b608")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "stc8g_fpc")
+			(part "SIM2")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SIM2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "RST")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "NET9")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "NET5")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "DATA")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VPP")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "RST_U")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "DATA_U")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "VPP_U")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "stc8g_fpc")
+			(part "STC8G_DFN8")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "STC8G1K17A")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P5.4")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P5.5")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P3.0")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P3.1")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P3.2")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P3.3")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "/CLK")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "P5.4_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "12")
+				(pinfunction "CLK_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "CLK_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/DATA")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "P3.2_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "DATA_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/DATA_U")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "P5.5_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "DATA_U_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "EP_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "15")
+				(pinfunction "GND_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "GND_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/ISP_RX")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "P3.0_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "NET9_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/ISP_TX")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "P3.1_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "NET5_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/RST")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "P3.3_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "11")
+				(pinfunction "RST_U_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "RST_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/VCC")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "VCC_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "VCC_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "VCC_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/VPP")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "VPP_U_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "VPP_8")
+				(pintype "passive")
+			)
+		)
+	)
+)

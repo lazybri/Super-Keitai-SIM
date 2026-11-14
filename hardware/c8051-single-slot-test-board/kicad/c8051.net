@@ -1,0 +1,1420 @@
+(export
+	(version "E")
+	(design
+		(source "/home/zsyizh/proj/FOMACracker/hardware/c8051-single-slot-test-board/kicad/c8051_single_slot.kicad_sch")
+		(date "2026-11-14T09:43:13")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "c8051_single_slot.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "100nF")
+			(footprint "Custom:C")
+			(fields
+				(field
+					(name "Footprint") "Custom:C")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "80aaa978-8e49-5bcc-9668-e0254749c52c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF")
+			(footprint "Custom:C")
+			(fields
+				(field
+					(name "Footprint") "Custom:C")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3aa6cf1a-cfed-5844-96e0-396efb4ca486")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(footprint "Custom:C")
+			(fields
+				(field
+					(name "Footprint") "Custom:C")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "be59e928-22e5-576f-b53f-803899cbcc68")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "Phone FPC 6P")
+			(footprint "Custom:FPC6")
+			(fields
+				(field
+					(name "Footprint") "Custom:FPC6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "FPC6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4099add8-cbd8-5620-b120-3e8702b69812")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "V G C D K")
+			(footprint "Custom:HDR5")
+			(fields
+				(field
+					(name "Footprint") "Custom:HDR5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "HDR5")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a00b0e35-97c6-5e73-9b71-0bf2ee8efa04")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "10k")
+			(footprint "Custom:R")
+			(fields
+				(field
+					(name "Footprint") "Custom:R")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0fb3fbb4-d9a9-5958-95dc-bd1234285dea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "PHONE_IO")
+			(footprint "Custom:TP")
+			(fields
+				(field
+					(name "Footprint") "Custom:TP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c18ed890-f916-58b6-a6be-87bfe9d2ac02")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "PHONE_RST")
+			(footprint "Custom:TP")
+			(fields
+				(field
+					(name "Footprint") "Custom:TP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "441e61fc-5f16-5b9d-abde-5b6848e4fcf3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "CARD_IO")
+			(footprint "Custom:TP")
+			(fields
+				(field
+					(name "Footprint") "Custom:TP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4c3552d8-49b2-5f27-bfbf-96a8b81f845d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "RST_GSM")
+			(footprint "Custom:TP")
+			(fields
+				(field
+					(name "Footprint") "Custom:TP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "63589673-ff33-5319-bfe5-0406b33b7aad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "CLK")
+			(footprint "Custom:TP")
+			(fields
+				(field
+					(name "Footprint") "Custom:TP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "TP")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "93673592-0d43-55c1-aa7f-2d4045aed58a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "C8051F300-GMR")
+			(footprint "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.58x2.35mm")
+			(fields
+				(field
+					(name "Footprint") "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.58x2.35mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "C8051F300")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "74d7331b-6c21-587e-80e7-fa00a7d5c7fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "USER SIM")
+			(footprint "Custom:SIM6")
+			(fields
+				(field
+					(name "Footprint") "Custom:SIM6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "c8051_test")
+				(part "SIM6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "c8051_single_slot")
+			)
+			(property
+				(name "Sheetfile")
+				(value "c8051_single_slot.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "18c674d2-44ef-56c5-b8af-b3e05c234f97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "c8051_test")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "C8051F300")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "C8051F300")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P0.0")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P0.1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P0.2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P0.3")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P0.4")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P0.5")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "RST/C2CK")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "P0.6")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "P0.7/C2D")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "FPC6")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Phone FPC 6P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "IO")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "RST")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "HDR5")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "V G C D K")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "V")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "SIM6")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USER SIM")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "RST")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CLK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VPP")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "I/O")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "c8051_test")
+			(part "TP")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TP")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "/C2CK")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "K_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "RST/C2CK_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/C2D")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "P0.7/C2D_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/CARD_IO")
+			(class "Default")
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "P0.5_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "I/O_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/CLK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "CLK_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "P0.2_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "CLK_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "G_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "GND_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "GND_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/PHONE_IO")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "IO_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "P0.0_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/PHONE_RST")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "RST_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "P0.1_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/RST_GSM")
+			(class "Default")
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "P0.6_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "RST_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/VCC")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "V_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/VCC_PHONE")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "VCC_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "unconnected-(J1-NC-Pad2)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "NC_2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "12")
+			(name "unconnected-(U1-P0.3-Pad5)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "P0.3_5")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "13")
+			(name "unconnected-(U1-P0.4-Pad6)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "P0.4_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "14")
+			(name "unconnected-(U3-VPP-Pad5)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "VPP_5")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

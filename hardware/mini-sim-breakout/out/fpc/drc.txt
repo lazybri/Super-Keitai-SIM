@@ -1,0 +1,2 @@
+pads=16 traces=14 vias=6
+violations: 0
