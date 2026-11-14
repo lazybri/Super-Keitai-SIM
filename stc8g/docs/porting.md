@@ -60,8 +60,10 @@ IO_GSM_PUSH()      P5M0 |= 0x20; P5M1 &= ~0x20;
 IO_GSM_RELEASE()   P5M0 &= ~0x20; P5M1 &= ~0x20;
 ```
 
-`RST_GSM`（P3.0）配成推挽输出；`RST_Phone`（P3.3）、`IO_Phone`（P3.2）、
-`IO_GSM`（P5.5）、`P5.4` 默认准双向。
+`RST_GSM` 在 `board.h` 里是**不占引脚的空写位**（`__bit`/`bit`），
+卡复位在硬件上与 `RST_Phone` 并联；`RST_Phone`（P3.3）、`IO_Phone`（P3.2）、
+`IO_GSM`（P5.5）、`P5.4` 默认准双向。`P3.0/P3.1` 保持复位默认值，
+留给 STC-ISP / Monitor-51，固件不驱动。
 
 ## 4. 定时器重排
 

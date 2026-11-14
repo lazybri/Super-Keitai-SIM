@@ -1,0 +1,10 @@
+Net,U2_pads,STC8G_DFN8,Note
+VCC,2 10,2,phone and user side
+GND,1 9 15,4 + EP,pad 1 mechanical
+CLK,4 12,1 P5.4/T0,shared clock
+RST,3 11,8 P3.3,tie RST and RST(U)
+DATA,7,7 P3.2,phone I/O
+DATA_U,13,3 P5.5,user card I/O
+NET9_C4,5,5 P3.0/RxD,download port
+NET5_C8,6,6 P3.1/TxD,download port
+VPP,8 14,-,pass-through or 0R; not connected to MCU

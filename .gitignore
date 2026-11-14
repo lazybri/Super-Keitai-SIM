@@ -43,7 +43,11 @@ stc8g/build/
 stc8g/keil/build/
 stc8g/cpp/build/
 stc8g/sks/build/
+stc8g/sks/build_opt/
 CMakeCache.txt
+
+# KiCad local window/session settings
+*.kicad_prl
 CMakeFiles/
 cmake_install.cmake
 

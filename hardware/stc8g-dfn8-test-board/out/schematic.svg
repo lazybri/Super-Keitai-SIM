@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262mm" height="172mm" viewBox="0 0 262 172">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="monospace" fill="#111">
+<text x="10" y="12" font-size="4.6" fill="#1a1a1a" text-anchor="start" font-weight="bold">STC8G1K08A-DFN8  SIM  TEST  BOARD</text>
+<text x="10" y="17.6" font-size="2.4" fill="#444" text-anchor="start" font-weight="normal">au Dual-SIM Test Board V0.6 mechanics with an STC8G1K08A-36I-DFN8</text>
+<line x1="10" y1="20.0" x2="100" y2="20.0" stroke="#1a1a1a" stroke-width="0.5"/>
+<rect x="105" y="50" width="45" height="50" fill="none" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="106.4" y="48.6" font-size="2.8" fill="#1a1a1a" text-anchor="start" font-weight="bold">U1</text>
+<text x="106.4" y="103.2" font-size="2.2" fill="#555" text-anchor="start" font-weight="normal">STC8G1K08A-36I-DFN8</text>
+<line x1="95" y1="58" x2="105" y2="58" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="106.2" y="58.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">1 P5.4/T0</text>
+<text x="93.8" y="57.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">CLK</text>
+<line x1="95" y1="68" x2="105" y2="68" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="106.2" y="68.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">2 VCC</text>
+<text x="93.8" y="67.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">VCC</text>
+<line x1="95" y1="78" x2="105" y2="78" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="106.2" y="78.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">3 P5.5</text>
+<text x="93.8" y="77.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">CARD_IO</text>
+<line x1="95" y1="88" x2="105" y2="88" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="106.2" y="88.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">4 GND</text>
+<text x="93.8" y="87.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">GND</text>
+<line x1="150" y1="58" x2="160" y2="58" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="148.8" y="58.9" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">5 P3.0</text>
+<text x="161.2" y="57.0" font-size="2.2" fill="#0a5aa8" text-anchor="start">P3_0</text>
+<line x1="150" y1="68" x2="160" y2="68" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="148.8" y="68.9" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">6 P3.1</text>
+<text x="161.2" y="67.0" font-size="2.2" fill="#0a5aa8" text-anchor="start">P3_1</text>
+<line x1="150" y1="78" x2="160" y2="78" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="148.8" y="78.9" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">7 P3.2</text>
+<text x="161.2" y="77.0" font-size="2.2" fill="#0a5aa8" text-anchor="start">PHONE_IO</text>
+<line x1="150" y1="88" x2="160" y2="88" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="148.8" y="88.9" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">8 P3.3</text>
+<text x="161.2" y="87.0" font-size="2.2" fill="#0a5aa8" text-anchor="start">PHONE_RST</text>
+<line x1="145" y1="100" x2="145" y2="108" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="145" y="111.5" font-size="2.2" fill="#0a5aa8" text-anchor="middle">GND</text>
+<text x="146.5" y="105.5" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">EP</text>
+<rect x="30" y="50" width="30" height="46" fill="none" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="31.4" y="48.6" font-size="2.8" fill="#1a1a1a" text-anchor="start" font-weight="bold">J1</text>
+<text x="31.4" y="99.2" font-size="2.2" fill="#555" text-anchor="start" font-weight="normal">Phone FPC 6P (1.0 mm)</text>
+<line x1="20" y1="57.0" x2="30" y2="57.0" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="57.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">1 GND</text>
+<text x="18.8" y="56.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">GND</text>
+<line x1="20" y1="63.2" x2="30" y2="63.2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="64.10000000000001" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">2 NC</text>
+<text x="18.8" y="62.2" font-size="2.2" fill="#0a5aa8" text-anchor="end">NC</text>
+<line x1="20" y1="69.4" x2="30" y2="69.4" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="70.30000000000001" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">3 I/O</text>
+<text x="18.8" y="68.4" font-size="2.2" fill="#0a5aa8" text-anchor="end">PHONE_IO</text>
+<line x1="20" y1="75.6" x2="30" y2="75.6" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="76.5" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">4 CLK</text>
+<text x="18.8" y="74.6" font-size="2.2" fill="#0a5aa8" text-anchor="end">CLK</text>
+<line x1="20" y1="81.8" x2="30" y2="81.8" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="82.7" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">5 RST</text>
+<text x="18.8" y="80.8" font-size="2.2" fill="#0a5aa8" text-anchor="end">PHONE_RST</text>
+<line x1="20" y1="88.0" x2="30" y2="88.0" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="31.2" y="88.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">6 VCC</text>
+<text x="18.8" y="87.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">VCC</text>
+<rect x="30" y="112" width="30" height="26" fill="none" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="31.4" y="110.6" font-size="2.8" fill="#1a1a1a" text-anchor="start" font-weight="bold">J2</text>
+<text x="31.4" y="141.2" font-size="2.2" fill="#555" text-anchor="start" font-weight="normal">V G C D K  2.54 mm</text>
+<line x1="60" y1="117.0" x2="70" y2="117.0" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="58.8" y="117.9" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">1 V</text>
+<text x="71.2" y="116.0" font-size="2.2" fill="#0a5aa8" text-anchor="start">VCC</text>
+<line x1="60" y1="121.1" x2="70" y2="121.1" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="58.8" y="122.0" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">2 G</text>
+<text x="71.2" y="120.1" font-size="2.2" fill="#0a5aa8" text-anchor="start">GND</text>
+<line x1="60" y1="125.2" x2="70" y2="125.2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="58.8" y="126.10000000000001" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">3 C</text>
+<text x="71.2" y="124.2" font-size="2.2" fill="#0a5aa8" text-anchor="start">CLK</text>
+<line x1="60" y1="129.3" x2="70" y2="129.3" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="58.8" y="130.20000000000002" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">4 D</text>
+<text x="71.2" y="128.3" font-size="2.2" fill="#0a5aa8" text-anchor="start">P3_0</text>
+<line x1="60" y1="133.4" x2="70" y2="133.4" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="58.8" y="134.3" font-size="2.2" fill="#1a1a1a" text-anchor="end" font-weight="normal">5 K</text>
+<text x="71.2" y="132.4" font-size="2.2" fill="#0a5aa8" text-anchor="start">P3_1</text>
+<rect x="205" y="60" width="40" height="30" fill="none" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="206.4" y="58.6" font-size="2.8" fill="#1a1a1a" text-anchor="start" font-weight="bold">U3</text>
+<text x="206.4" y="93.2" font-size="2.2" fill="#555" text-anchor="start" font-weight="normal">user SIM socket</text>
+<line x1="195" y1="65.0" x2="205" y2="65.0" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="65.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">1 VCC</text>
+<text x="193.8" y="64.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">VCC</text>
+<line x1="195" y1="69.2" x2="205" y2="69.2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="70.10000000000001" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">2 RST</text>
+<text x="193.8" y="68.2" font-size="2.2" fill="#0a5aa8" text-anchor="end">PHONE_RST</text>
+<line x1="195" y1="73.4" x2="205" y2="73.4" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="74.30000000000001" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">3 CLK</text>
+<text x="193.8" y="72.4" font-size="2.2" fill="#0a5aa8" text-anchor="end">CLK</text>
+<line x1="195" y1="77.6" x2="205" y2="77.6" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="78.5" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">4 GND</text>
+<text x="193.8" y="76.6" font-size="2.2" fill="#0a5aa8" text-anchor="end">GND</text>
+<line x1="195" y1="81.8" x2="205" y2="81.8" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="82.7" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">5 VPP</text>
+<text x="193.8" y="80.8" font-size="2.2" fill="#0a5aa8" text-anchor="end">NC</text>
+<line x1="195" y1="86.0" x2="205" y2="86.0" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="206.2" y="86.9" font-size="2.2" fill="#1a1a1a" text-anchor="start" font-weight="normal">6 I/O</text>
+<text x="193.8" y="85.0" font-size="2.2" fill="#0a5aa8" text-anchor="end">CARD_IO</text>
+<line x1="66" y1="150" x2="66" y2="153" stroke="#1a1a1a" stroke-width="0.45"/>
+<line x1="63.4" y1="153" x2="68.6" y2="153" stroke="#1a1a1a" stroke-width="0.7"/>
+<line x1="63.4" y1="154.8" x2="68.6" y2="154.8" stroke="#1a1a1a" stroke-width="0.7"/>
+<line x1="66" y1="154.8" x2="66" y2="158" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="69.6" y="152.0" font-size="2.4" fill="#1a1a1a" text-anchor="start" font-weight="bold">C1</text>
+<text x="69.6" y="154.6" font-size="2.0" fill="#555" text-anchor="start" font-weight="normal">100nF</text>
+<text x="66" y="148.4" font-size="2.2" fill="#0a5aa8" text-anchor="middle">VCC</text>
+<text x="66" y="161.2" font-size="2.2" fill="#0a5aa8" text-anchor="middle">GND</text>
+<line x1="82" y1="150" x2="82" y2="153" stroke="#1a1a1a" stroke-width="0.45"/>
+<line x1="79.4" y1="153" x2="84.6" y2="153" stroke="#1a1a1a" stroke-width="0.7"/>
+<line x1="79.4" y1="154.8" x2="84.6" y2="154.8" stroke="#1a1a1a" stroke-width="0.7"/>
+<line x1="82" y1="154.8" x2="82" y2="158" stroke="#1a1a1a" stroke-width="0.45"/>
+<text x="85.6" y="152.0" font-size="2.4" fill="#1a1a1a" text-anchor="start" font-weight="bold">C2</text>
+<text x="85.6" y="154.6" font-size="2.0" fill="#555" text-anchor="start" font-weight="normal">100nF</text>
+<text x="82" y="148.4" font-size="2.2" fill="#0a5aa8" text-anchor="middle">VCC</text>
+<text x="82" y="161.2" font-size="2.2" fill="#0a5aa8" text-anchor="middle">GND</text>
+<text x="108" y="122.0" font-size="2.8" fill="#1a1a1a" text-anchor="start" font-weight="bold">Notes</text>
+<text x="108" y="125.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">1. J2 silkscreen V G C D K = VCC, GND, CLK,</text>
+<text x="108" y="129.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   P3.0, P3.1 (STC-ISP D/K).</text>
+<text x="108" y="132.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">2. SKS needs one user card only: au ATR/EF</text>
+<text x="108" y="136.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   are virtual, only 7F20 goes to the card.</text>
+<text x="108" y="139.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">3. Card RST (U3 pin 2) is tied to PHONE_RST:</text>
+<text x="108" y="143.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   the firmware RST_GSM bit is a dummy.</text>
+<text x="108" y="146.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">4. CLK is one net through the phone FPC, the</text>
+<text x="108" y="150.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   user card and J2-C; T0 counts it on P5.4.</text>
+<text x="108" y="153.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">5. Do not run Monitor-51 while the firmware</text>
+<text x="108" y="157.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   drives P3.0/P3.1.</text>
+<text x="108" y="160.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">6. SIM VCC can be 1.8 V. STC8G needs >= 1.9 V:</text>
+<text x="108" y="164.0" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">   use an external 3.3 V rail and level shifting.</text>
+<text x="108" y="167.5" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">7. Stack: L1 signal, L2 GND, L3 VCC, L4 signal.</text>
+<line x1="200" y1="138" x2="252" y2="138" stroke="#1a1a1a" stroke-width="0.5"/>
+<text x="202" y="144" font-size="3.0" fill="#1a1a1a" text-anchor="start" font-weight="bold">STC8G DFN8 SIM TEST V1.0</text>
+<text x="202" y="149" font-size="2.3" fill="#1a1a1a" text-anchor="start" font-weight="normal">Sheet 1/1   Rev A   2026-11-13</text>
+<text x="202" y="154" font-size="2.1" fill="#a33" text-anchor="start" font-weight="normal">Generated; verify before fabrication</text>
+</g></svg>

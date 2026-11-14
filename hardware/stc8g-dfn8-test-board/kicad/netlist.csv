@@ -1,0 +1,9 @@
+Net,Connections,Note
+CLK,J1.4 J2.3 U1.1 U3.3,shared SIM clock / T0
+CARD_IO,U1.3 U3.6,user card I/O
+PHONE_IO,J1.3 U1.7,phone I/O
+PHONE_RST,J1.5 U1.8 U3.2,phone reset (shared with user card)
+P3_0,J2.4 U1.5,STC ISP D
+P3_1,J2.5 U1.6,STC ISP K
+VCC,J1.6 J2.1 U1.2 U3.1 C1.1 C2.1,shared SIM/MCU supply
+GND,J1.1 J1.7 J1.8 J2.2 U1.4 U1.9 U3.4 U3.7 U3.8 U3.9 U3.10 C1.2 C2.2,

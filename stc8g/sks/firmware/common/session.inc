@@ -2,7 +2,12 @@ static void SKS_Main(void)
 {
     sks_u8 ready=0;
     sks_u8 idata cla,ins,p1,p2,p3;
-    sks_state.mode=SKS_DEFAULT_MODE; sks_session_reset(&sks_state);
+#ifdef SKS_MULTI_PROFILE
+    sks_state.mode=sks_active_mode();
+#else
+    sks_state.mode=SKS_DEFAULT_MODE;
+#endif
+    sks_session_reset(&sks_state);
     Measure_Clock_And_Init();
     /* Unlike au's fake ATR, this path receives before its first transmit. */
     IO_GSM_RELEASE(); IO_GSM=1; SKS_Reset_IO();

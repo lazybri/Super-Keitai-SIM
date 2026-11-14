@@ -1,11 +1,7 @@
-Item,Qty,Package,Part/Value,Notes
-U1,1,DFN8,STC8G1K08A-36I-DFN8,Main MCU
-U1 adapter,1,DFN8 to 2.54mm,DFN8 breakout,Recommended for rework
-C1,1,0603,0.1uF,VCC decoupling near U1
-R1-R4,4,0603,10k,ISP and card I/O pull-ups
-SW1,1,3-pin 2.54mm header + jumper,Card select,AU_IO / GSM_IO to P5.5
-J1,1,5-pin 2.54mm,ISP + CLK,Reuse original V/G/C/D/K header
-J2,1,FPC,Phone side,Reuse original
-J3-J4,2,SIM socket,AU / GSM,Reuse original
-Option A,1,74LVC1G17 or similar,Level shifter,Only if phone SIM VCC is 1.8V
-Option B,1,ESD array,SIM I/O/CLK/RST,Optional
+Designator,Quantity,Value,Footprint,MPN,LCSC,Note
+U1,1,STC8G1K17A-36I-DFN8,DFN-8-3x3-0.65,STC8G1K17A-36I-DFN8,C3013133,17 KB IAP; 1K08A fixed-image alt C915664
+J1,1,1.0-6P CTXJ-H2.5 119,FPC-1.0mm-6P,"1.0-6P CTXJ-H2.5 119 (SHOU HAN, 下接/抽屉式)",C5373507,原 V0.6 同款；下接、抽屉锁、H2.5
+J2,1,PZ254V-11-05P,HDR-2.54-5P,PZ254V-11-05P,C492404,V G C D K / STC-ISP
+U3,1,HYCW209-SIM06-180B,SIM-SMD,HYCW209-SIM06-180B,C42421473,6P mini-SIM socket
+C1,1,100nF,0805,CC0805X7R25V104KN,C53084462,MCU decoupling
+C2,1,100nF,0805,CC0805X7R25V104KN,C53084462,user card decoupling

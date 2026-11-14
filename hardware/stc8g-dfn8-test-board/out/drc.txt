@@ -1,0 +1,4 @@
+pads=36 traces=47 vias=41
+clearance violations: 0
+connectivity problems: 0
+edge problems: 0
