@@ -1,4 +1,4 @@
-# FOMACracker for STC8G1K08A (SKS)
+# Super Keitai SIM for STC8G1K08A (SKS)
 
 把 **SKS（SuperKeitaiSim）** 源码移植到 **STC8G1K08A-8PIN** 的完整工程。
 

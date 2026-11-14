@@ -1,4 +1,6 @@
-# FOMACracker
+# Super Keitai SIM
+
+> 原仓库名 FOMACracker。
 
 C8051F300 **Mr.SIM / SIM 卡贴**固件的逆向分析，以及其直系后代
 **SKS（SuperKeitaiSim）** 在 **STC8G1K08A** 平台上的重写工程。
